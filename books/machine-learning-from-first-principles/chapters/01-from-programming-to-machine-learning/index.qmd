@@ -1,0 +1,242 @@
+---
+title: "Lesson 1 — From Conventional Programming to Machine Learning"
+subtitle: "When the Computational Relationship Is Unknown"
+description: "Constructing the need for a parameterized model from familiar programming problems."
+---
+
+[Return to the book](../../index.qmd)
+
+The fundamental difficulty in learning machine learning as an experienced software developer is not necessarily mathematical complexity or unfamiliarity with a programming framework. It is a change in the nature of the problem that the programmer is responsible for solving. In conventional rule-based programming, we generally begin with an understanding of how a problem should be solved and then express that understanding through computational instructions. In machine learning, we frequently know what needs to be accomplished but not the computational relationship that would accomplish it. This distinction will serve as the foundation for neural networks, loss functions, optimization algorithms, and PyTorch implementations.
+
+## What are we actually doing when we write a program?
+
+Suppose a company wants a software component that calculates an employee's weekly salary. An employee receives a fixed hourly wage, and their salary is calculated according to hours worked. Before writing code, we already know the information supplied to our program, the information it must produce, and how the supplied information should be transformed into the desired result. Let $h$ represent hours worked, $r$ represent the hourly wage in dollars per hour, and $s$ represent weekly salary in dollars. Each additional hour contributes $r$ dollars, so the payment policy establishes the relationship
+
+$$s=h\times r.$$
+
+We did not discover this relationship by experimenting with salaries. It was supplied by the company's payment policy. Our responsibility is to translate it into executable instructions.
+
+```python
+def calculate_salary(hours: float, hourly_rate: float) -> float:
+    return hours * hourly_rate
+
+print(calculate_salary(40, 25))  # 1000
+```
+
+```{mermaid}
+flowchart LR
+    A["Input: 40 hours, 25 dollars/hour"] --> B["Known rule: hours times rate"] --> C["Output: 1000 dollars"]
+```
+
+This explains why we generally know where to begin with conventional software: the computational relationship has already been established through business requirements, mathematical laws, reasoning, or an algorithm we have designed. The programming language is the mechanism for communicating that relationship to a computer.
+
+## What happens when the computational relationship is unknown?
+
+Suppose a real estate company wants a component that receives the floor area of a house and predicts its selling price. To isolate the fundamental learning problem, we temporarily assume that floor area is the only available input. This is a deliberate simplification, not a claim that actual house prices depend solely on area. An experienced programmer can immediately define an interface:
+
+```python
+def predict_house_price(area: float) -> float:
+    ...
+```
+
+The input represents floor area in square feet; the output represents estimated selling price in dollars. But what should appear inside the function? Unlike the salary calculation, nobody has supplied a precise rule connecting the input and output. Python already provides arithmetic, conditions, loops and mathematical functions. The difficulty is that we do not know which instructions would produce sufficiently accurate predictions. **Machine learning begins by addressing uncertainty about the computational relationship.**
+
+```{mermaid}
+flowchart LR
+    A["Input: 1500 square feet"] --> B["Unknown computational rule"] --> C["Output: estimated price"]
+```
+
+## What information do we possess when the relationship is unknown?
+
+Although the company cannot supply a precise rule, it can provide records of houses that have already been sold. Consider this deliberately constructed illustrative dataset:
+
+| House | Floor area (sq. ft.) | Observed selling price (dollars) |
+|---|---:|---:|
+| A | 1000 | 200000 |
+| B | 1200 | 240000 |
+| C | 1500 | 300000 |
+| D | 1800 | 360000 |
+| E | 2000 | 400000 |
+
+Each row describes an observation: the input to the unknown relationship and its corresponding observed outcome. The observations are not themselves a computational rule; they are evidence from which we may try to construct one. If asked to predict a house measuring 1700 square feet, we cannot retrieve a matching value from the table. We need to construct a function that produces meaningful estimates for inputs we have not previously encountered. This is a central objective of supervised machine learning.
+
+```{=html}
+<figure style="max-width:640px;margin:1rem auto">
+<svg viewBox="0 0 540 290" role="img" aria-label="Five observed house sales plotted without a fitted line" style="width:100%;height:auto;color:inherit">
+<g stroke="currentColor" opacity=".18"><path d="M65 45H515 M65 90H515 M65 135H515 M65 180H515 M65 225H515"/></g>
+<path d="M65 20V225H515" fill="none" stroke="currentColor"/>
+<g fill="currentColor" font-size="12" text-anchor="middle"><text x="65" y="243">0</text><text x="155" y="243">500</text><text x="245" y="243">1000</text><text x="335" y="243">1500</text><text x="425" y="243">2000</text><text x="515" y="243">2500</text><text x="290" y="272">Area (sq. ft.)</text><text transform="translate(15 130) rotate(-90)">Price (thousand dollars)</text></g>
+<g fill="currentColor" font-size="12" text-anchor="end"><text x="58" y="229">0</text><text x="58" y="184">100</text><text x="58" y="139">200</text><text x="58" y="94">300</text><text x="58" y="49">400</text></g>
+<g fill="#2563eb"><circle cx="245" cy="135" r="5"/><circle cx="281" cy="117" r="5"/><circle cx="335" cy="90" r="5"/><circle cx="389" cy="63" r="5"/><circle cx="425" cy="45" r="5"/></g>
+<g fill="currentColor" font-size="12"><text x="235" y="125">A</text><text x="271" y="107">B</text><text x="325" y="80">C</text><text x="379" y="53">D</text><text x="415" y="35">E</text></g></svg>
+<figcaption>Each blue point represents one observed house sale. No predictive function has been chosen yet.</figcaption>
+</figure>
+```
+
+## Why do we need to make a mathematical assumption?
+
+As area increases, observed price also increases. Between houses A and B, the area increases by $1200-1000=200$ square feet, while price increases by $240000-200000=40000$ dollars. The first subtraction extracts the change in the input property; the second extracts the corresponding change in the observed output. We now ask how much additional selling price is associated with one additional square foot. Division expresses the observed price change relative to one unit of area change:
+
+$$\frac{40000\text{ dollars}}{200\text{ sq. ft.}}=200\text{ dollars/sq. ft.}.$$
+
+Other pairs in our illustrative dataset give the same rate. Moreover, the observed price-to-area ratios are also 200 dollars per square foot, suggesting that a zero-intercept model is a plausible choice. We may therefore assume direct proportionality: every additional square foot contributes the same amount to predicted price, and the predicted price at zero area is zero. This latter property is a model assumption, not a fact about real houses.
+
+$$\hat{y}=wx$$
+
+Here $x$ represents area, $w$ represents the assumed constant contribution in dollars per square foot, and $\hat{y}$ represents the predicted selling price. The hat distinguishes a prediction from an observed selling price $y$. The units explain why multiplication makes sense:
+
+$$\underbrace{\frac{\text{dollars}}{\text{sq. ft.}}}_{w}\times\underbrace{\text{sq. ft.}}_{x}=\underbrace{\text{dollars}}_{\hat{y}}.$$
+
+Multiplication follows from the assumed meaning of the relationship rather than being an arbitrary operation chosen because it is common in machine learning. The observations do not prove this relationship for every house; other functions could fit these observations but behave differently elsewhere.
+
+## Separating computational structure from the unknown quantity
+
+We can now implement the following computational structure:
+
+```python
+def predict_house_price(area: float, price_per_sqft: float) -> float:
+    return area * price_per_sqft
+```
+
+We have transformed a problem involving an unknown computational relationship into a problem involving a known computational structure containing an unknown numerical quantity. Multiplication is our design decision. The numerical value of the price contribution is to be estimated from observations.
+
+| Quantity | Meaning | Status |
+|---|---|---|
+| $x$ | Floor area | Supplied as input |
+| $y$ | Observed selling price | Available for historical examples |
+| $\hat{y}$ | Predicted selling price | Computed |
+| $w$ | Assumed price contribution per square foot | To be estimated |
+| Multiplication | Assumed computational structure | Designed by us |
+
+The quantity $w$ is called a **model parameter** because changing its value changes the behavior of our computational model without requiring us to rewrite its instructions.
+
+## Understanding a parameterized family of functions
+
+Consider three possible functions from our assumed relationship:
+
+$$\begin{aligned}f_{100}(x)&=100x\\f_{200}(x)&=200x\\f_{300}(x)&=300x\end{aligned}$$
+
+These functions perform the same type of computation but produce different outputs. For a 1500-square-foot house:
+
+| Parameter $w$ (dollars/sq. ft.) | Predicted price (dollars) | Observed price (dollars) |
+|---:|---:|---:|
+| 100 | 150000 | 300000 |
+| 200 | 300000 | 300000 |
+| 300 | 450000 | 300000 |
+
+Rather than define every possible function independently, we describe the family using $f_w(x)=wx$. Selecting a particular value of $w$ selects a particular function from this **parameterized family of functions**.
+
+### Interactive experiment: changing a model parameter
+
+Blue points are fixed observations. The orange line represents the selected function; the orange point represents its prediction for the selected input. Change the two quantities independently.
+
+```{=html}
+<div id="ml-lesson1-experiment" style="max-width:660px;margin:1rem auto;padding:1rem;border:1px solid #a5a5a5;border-radius:.5rem">
+<svg viewBox="0 0 540 315" role="img" aria-label="Observed house sales and the current prediction function" style="width:100%;height:auto;color:inherit">
+<g stroke="currentColor" opacity=".16"><path d="M65 40H515 M65 90H515 M65 140H515 M65 190H515 M65 240H515"/></g>
+<path d="M65 15V240H515" fill="none" stroke="currentColor"/>
+<g fill="currentColor" font-size="12" text-anchor="middle"><text x="65" y="258">0</text><text x="155" y="258">500</text><text x="245" y="258">1000</text><text x="335" y="258">1500</text><text x="425" y="258">2000</text><text x="515" y="258">2500</text><text x="290" y="286">Area (sq. ft.)</text><text transform="translate(15 130) rotate(-90)">Price (thousand dollars)</text></g>
+<g fill="currentColor" font-size="12" text-anchor="end"><text x="57" y="244">0</text><text x="57" y="194">200</text><text x="57" y="144">400</text><text x="57" y="94">600</text><text x="57" y="44">800</text></g>
+<path id="ml1-line" d="M65 240L515 146.25" fill="none" stroke="#d97706" stroke-width="2.5"/>
+<path id="ml1-guide" d="M335 240V183.75H65" stroke="#d97706" stroke-dasharray="4 4" fill="none"/>
+<g fill="#2563eb"><circle cx="245" cy="190" r="5"/><circle cx="281" cy="180" r="5"/><circle cx="335" cy="165" r="5"/><circle cx="389" cy="150" r="5"/><circle cx="425" cy="140" r="5"/></g>
+<circle id="ml1-point" cx="335" cy="183.75" r="6" stroke="white" fill="#d97706"/></svg>
+<p><label for="ml1-w">Parameter w (dollars/sq. ft.): <output id="ml1-w-text">150</output></label><input style="width:100%" id="ml1-w" type="range" min="50" max="350" step="10" value="150"></p>
+<p><label for="ml1-x">Input area (sq. ft.): <output id="ml1-x-text">1500</output></label><input style="width:100%" id="ml1-x" type="range" min="500" max="2500" step="100" value="1500"></p>
+<p aria-live="polite">Selected prediction: <strong id="ml1-pred">$225,000</strong><br>Mean absolute error on the five observations: <strong id="ml1-error">$75,000</strong><br>Agreement: <strong id="ml1-fit">Underprediction</strong></p>
+<button type="button" id="ml1-reset">Reset experiment</button>
+</div>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const w = byId('ml1-w'), x = byId('ml1-x');
+  const money = n => '$' + n.toLocaleString('en-US', {maximumFractionDigits: 0});
+  const sx = n => 65 + n * .18, sy = n => 240 - n / 4000;
+  const observations = [[1000,200000],[1200,240000],[1500,300000],[1800,360000],[2000,400000]];
+  function render() {
+    const rate = Number(w.value), area = Number(x.value), prediction = rate * area;
+    byId('ml1-w-text').textContent = rate;
+    byId('ml1-x-text').textContent = area;
+    byId('ml1-line').setAttribute('d', 'M65 240 L515 ' + sy(2500 * rate));
+    byId('ml1-guide').setAttribute('d', 'M' + sx(area) + ' 240 V' + sy(prediction) + ' H65');
+    byId('ml1-point').setAttribute('cx', sx(area));
+    byId('ml1-point').setAttribute('cy', sy(prediction));
+    byId('ml1-pred').textContent = money(prediction);
+    byId('ml1-error').textContent = money(observations.reduce((sum, pair) => sum + Math.abs(rate * pair[0] - pair[1]), 0) / observations.length);
+    byId('ml1-fit').textContent = rate === 200 ? 'Exact fit' : rate < 200 ? 'Underprediction' : 'Overprediction';
+  }
+  w.addEventListener('input', render); x.addEventListener('input', render);
+  byId('ml1-reset').addEventListener('click', () => { w.value = 150; x.value = 1500; render(); });
+  render();
+})();
+</script>
+```
+
+Changing input $x$ asks the same selected function to predict a different house. Changing parameter $w$ changes the function itself, and therefore changes predictions for every input. This is the distinction between **using a model and modifying a model**. A neural network may have millions of parameters, but changing those parameters still changes the computational function represented by the model.
+
+## Where does learning enter?
+
+Nothing implemented so far actually learns. The function multiplies whichever parameter value we manually supply:
+
+```python
+predict_house_price(1500, 100)
+predict_house_price(1500, 200)
+predict_house_price(1500, 300)
+```
+
+To introduce learning, we need a second computational procedure that examines observations and determines a suitable parameter value. Hence there are two responsibilities: training determines a suitable value of the parameter using historical observations; inference uses the resulting computational function to make predictions for new inputs.
+
+```{mermaid}
+flowchart TD
+    A["Historical observations: areas and prices"] --> B["Learning procedure: determine a suitable w"] --> C["Learned parameter w"]
+    C --> E["Prediction function: area times w"]
+    D["New house area"] --> E --> F["Predicted price"]
+```
+
+Both responsibilities must eventually be implemented through conventional computational instructions. Machine learning does not eliminate conventional programming; it changes what we use conventional programming to accomplish.
+
+## The change in thinking required from a programmer
+
+| Aspect | Conventional rule-based programming | Machine learning |
+|---|---|---|
+| Starting point | Known computational rule | Incompletely known relationship |
+| Programmer's responsibility | Implement the rule | Design a model family and learning procedure |
+| Observations | Supply inputs and verify behavior | Provide evidence for learning and evaluation |
+| Unknown quantities | Typically supplied or calculated at execution | Model parameters must be estimated |
+| Desired result | Execution of specified behavior | A learned function that performs the intended task |
+
+This comparison is not an absolute separation: conventional algorithms can estimate unknown quantities, and ML systems contain much ordinary rule-based code. The conceptual transition is that we should not begin by asking which PyTorch layer to use. We should begin by asking **what computational relationship we are trying to represent, what we already know about it, and what must be determined from observations.** Only then does the choice of mathematical operations and software components become a meaningful engineering activity.
+
+## Active learning exercise
+
+A manufacturing company wants to predict electricity consumed by a machine based on the hours it operates. It supplies these historical observations:
+
+| Operating hours | Electricity consumed (kWh) |
+|---:|---:|
+| 0 | 10 |
+| 1 | 15 |
+| 2 | 20 |
+| 3 | 25 |
+| 4 | 30 |
+| 5 | 35 |
+
+```python
+def predict_consumption(hours: float) -> float:
+    ...
+```
+
+Before implementing the function, reason through the following:
+
+1. What real-world object is being studied, and which properties are relevant?
+2. What information is supplied as input, and what must the function produce?
+3. What relationship do the observations exhibit?
+4. Can the structure $f_w(x)=wx$ represent all the observations for any $w$? Explain why.
+5. If that structure is insufficient, what additional quantity or operation would you introduce, and what would it represent physically?
+6. Which parts of the computation are designed by you, and which numerical quantities are determined from observations?
+7. How would you translate the proposed relationship into ordinary Python?
+
+Do not use PyTorch, NumPy, optimization algorithms or neural network terminology for this exercise. The purpose is to arrive at a computational design independently, not merely to obtain an equation.
+
+## Learning checkpoint
+
+We have introduced known and unknown computational relationships, observed input-output examples, assumptions, model parameters, parameterized functions, training and inference. The current checkpoint is independent formulation of the electricity consumption model. The next lesson will examine what makes one parameter value preferable to another. PyTorch has deliberately not been introduced yet: before understanding how a framework adjusts parameters, we must understand why those parameters exist and what adjusting them is intended to accomplish.

@@ -16,6 +16,8 @@ website:
         text: Articles
       - href: books/mathematical-programming/index.qmd
         text: Mathematical Programming
+      - href: books/machine-learning-from-first-principles/index.qmd
+        text: Machine Learning from First Principles
 
     right:
       - icon: github

@@ -1,0 +1,19 @@
+---
+title: "Machine Learning from First Principles"
+subtitle: "From Computational Reasoning to PyTorch"
+description: "A first-principles journey from conventional software design to the construction and training of machine learning models."
+---
+
+Experienced programmers know how to write instructions when a computational relationship is understood. Machine learning introduces a different responsibility: designing a family of computational relationships when the appropriate function is not yet known, and using observations to determine a suitable member of that family. This book develops the reasoning behind that transition before introducing PyTorch abstractions.
+
+The central question is not which layer or loss to import, but what computational problem the model must solve, what information is available, what structural assumptions are required, and what values must be learned. Each lesson reconstructs the reasoning from a concrete problem, defines the mathematical objects and their roles, and translates the resulting design into executable code. The book is a companion to [Mathematical Programming](../mathematical-programming/index.qmd).
+
+## Phase I — Foundations of Machine Learning Reasoning
+
+### [Lesson 1 — From Conventional Programming to Machine Learning](chapters/01-from-programming-to-machine-learning/index.qmd)
+
+When the computational relationship is unknown: historical observations, assumptions, model parameters, parameterized functions, training and inference. Includes arithmetic examples, an interactive house-price model experiment, and an independent formulation exercise.
+
+## Learning workflow
+
+Each lesson begins with a computational need, develops the mathematical structure from its meaning, and introduces code only after the design is understood. Exercises are deliberately left unsolved so readers can practice constructing solutions independently. Future lessons will distinguish suitable and unsuitable parameters, build learning procedures, and introduce PyTorch as a tool for implementing these already-understood responsibilities.

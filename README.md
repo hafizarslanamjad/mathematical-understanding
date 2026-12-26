@@ -4,7 +4,7 @@
 
 **[Visit Mathematical Understanding](https://hafizarslanamjad.github.io/mathematical-understanding/)**
 
-## Book in Progress
+## Books in Progress
 
 ### Mathematical Programming
 
@@ -39,6 +39,16 @@ The book is being written and published one comprehensive mini-section at a time
 - **[Chapter 12 — Weighted Combinations](https://hafizarslanamjad.github.io/mathematical-understanding/books/mathematical-programming/chapters/12-weighted-combinations/)** generalizes one-hot selection into graded allocation and develops weighted sums, weighted averages, convex combinations, expectation, mixtures, ensembles, and attention as instances of a shared mathematical structure.
 
 - **[Chapter 13 — From Scores to Shares](https://hafizarslanamjad.github.io/mathematical-understanding/books/mathematical-programming/chapters/13-normalizing-scores/)** derives the transformation from unrestricted scores to normalized weights, explains why exponentiation precedes normalization, and constructs softmax as a smooth and numerically stable allocation mechanism.
+
+### Machine Learning from First Principles
+
+**From Computational Reasoning to PyTorch**
+
+A companion book developing the reasoning that connects an unknown computational relationship to a model family, learning procedure, and eventually PyTorch code. It begins with ordinary Python and introduces framework abstractions only when their computational purpose is clear.
+
+**[Read Machine Learning from First Principles](https://hafizarslanamjad.github.io/mathematical-understanding/books/machine-learning-from-first-principles/)**
+
+- **[Lesson 1 — From Conventional Programming to Machine Learning](https://hafizarslanamjad.github.io/mathematical-understanding/books/machine-learning-from-first-principles/chapters/01-from-programming-to-machine-learning/)** develops the distinction between known rules, observations, model structure, parameters, training and inference.
 
 ## Published Blog Posts
 
@@ -94,6 +104,13 @@ mathematical-understanding/
 │   └── when-symbols-stay-the-same/
 │       └── index.qmd
 ├── books/
+│   ├── machine-learning-from-first-principles/
+│   │   ├── chapters/
+│   │   │   └── 01-from-programming-to-machine-learning/
+│   │   │       └── index.qmd
+│   │   ├── examples/
+│   │   │   └── 01_model_parameter.py
+│   │   └── index.qmd
 │   └── mathematical-programming/
 │       ├── chapters/
 │       │   ├── 01-two-ways-of-describing-computation/
@@ -202,7 +219,7 @@ The Quarto files are the authoritative article sources. Generated HTML files sho
 
 ## Project status
 
-The repository currently contains four long-form articles and one book in progress. The articles examine mathematical understanding through explanatory representation, contextual preservation, the organization of probability problems, and the construction of mathematical expressions. The developing book, *Mathematical Programming: From Computational Meaning to Equations and Code*, investigates how computational requirements can be transformed into mathematical structures and then into executable programs.
+The repository currently contains four long-form articles and two books in progress. The articles examine mathematical understanding through explanatory representation, contextual preservation, the organization of probability problems, and the construction of mathematical expressions. The developing book, *Mathematical Programming: From Computational Meaning to Equations and Code*, investigates how computational requirements can be transformed into mathematical structures and then into executable programs. The companion book, *Machine Learning from First Principles: From Computational Reasoning to PyTorch*, develops the design and implementation of learnable computational models.
 
 ## Repository
 
