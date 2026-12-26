@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.10">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="description" content="Constructing the need for a parameterized model from familiar programming problems.">
+
+<title>Lesson 1 — From Conventional Programming to Machine Learning – Mathematical Understanding</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../../../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="../../../../site_libs/quarto-nav/headroom.min.js"></script>
+<script src="../../../../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../../../../site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="../../../../site_libs/quarto-search/fuse.min.js"></script>
+<script src="../../../../site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="../../../../">
+<script src="../../../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../../../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="../../../../site_libs/quarto-html/popper.min.js"></script>
+<script src="../../../../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../../../../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../../../../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../../../../site_libs/quarto-html/quarto-syntax-highlighting-c93025ad43199b37c97217bfed81a3d5.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="../../../../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../../../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../../../../site_libs/bootstrap/bootstrap-eda6d349c1577040fd99b649042f7ccb.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script src="../../../../site_libs/quarto-diagram/mermaid.min.js"></script>
+<script src="../../../../site_libs/quarto-diagram/mermaid-init.js"></script>
+<link href="../../../../site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="../../../../styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="../../../../index.html">
+    <span class="navbar-title">Mathematical Understanding</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="../../../../index.html"> 
+<span class="menu-text">Articles</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../../books/mathematical-programming/index.html"> 
+<span class="menu-text">Mathematical Programming</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="../../../../books/machine-learning-from-first-principles/index.html"> 
+<span class="menu-text">Machine Learning from First Principles</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/hafizarslanamjad/mathematical-understanding"> <i class="bi bi-github" role="img" aria-label="GitHub repository">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#what-are-we-actually-doing-when-we-write-a-program" id="toc-what-are-we-actually-doing-when-we-write-a-program" class="nav-link active" data-scroll-target="#what-are-we-actually-doing-when-we-write-a-program"><span class="header-section-number">1</span> What are we actually doing when we write a program?</a></li>
+  <li><a href="#what-happens-when-the-computational-relationship-is-unknown" id="toc-what-happens-when-the-computational-relationship-is-unknown" class="nav-link" data-scroll-target="#what-happens-when-the-computational-relationship-is-unknown"><span class="header-section-number">2</span> What happens when the computational relationship is unknown?</a></li>
+  <li><a href="#what-information-do-we-possess-when-the-relationship-is-unknown" id="toc-what-information-do-we-possess-when-the-relationship-is-unknown" class="nav-link" data-scroll-target="#what-information-do-we-possess-when-the-relationship-is-unknown"><span class="header-section-number">3</span> What information do we possess when the relationship is unknown?</a></li>
+  <li><a href="#why-do-we-need-to-make-a-mathematical-assumption" id="toc-why-do-we-need-to-make-a-mathematical-assumption" class="nav-link" data-scroll-target="#why-do-we-need-to-make-a-mathematical-assumption"><span class="header-section-number">4</span> Why do we need to make a mathematical assumption?</a></li>
+  <li><a href="#separating-computational-structure-from-the-unknown-quantity" id="toc-separating-computational-structure-from-the-unknown-quantity" class="nav-link" data-scroll-target="#separating-computational-structure-from-the-unknown-quantity"><span class="header-section-number">5</span> Separating computational structure from the unknown quantity</a></li>
+  <li><a href="#understanding-a-parameterized-family-of-functions" id="toc-understanding-a-parameterized-family-of-functions" class="nav-link" data-scroll-target="#understanding-a-parameterized-family-of-functions"><span class="header-section-number">6</span> Understanding a parameterized family of functions</a>
+  <ul class="collapse">
+  <li><a href="#interactive-experiment-changing-a-model-parameter" id="toc-interactive-experiment-changing-a-model-parameter" class="nav-link" data-scroll-target="#interactive-experiment-changing-a-model-parameter"><span class="header-section-number">6.1</span> Interactive experiment: changing a model parameter</a></li>
+  </ul></li>
+  <li><a href="#where-does-learning-enter" id="toc-where-does-learning-enter" class="nav-link" data-scroll-target="#where-does-learning-enter"><span class="header-section-number">7</span> Where does learning enter?</a></li>
+  <li><a href="#the-change-in-thinking-required-from-a-programmer" id="toc-the-change-in-thinking-required-from-a-programmer" class="nav-link" data-scroll-target="#the-change-in-thinking-required-from-a-programmer"><span class="header-section-number">8</span> The change in thinking required from a programmer</a></li>
+  <li><a href="#active-learning-exercise" id="toc-active-learning-exercise" class="nav-link" data-scroll-target="#active-learning-exercise"><span class="header-section-number">9</span> Active learning exercise</a></li>
+  <li><a href="#learning-checkpoint" id="toc-learning-checkpoint" class="nav-link" data-scroll-target="#learning-checkpoint"><span class="header-section-number">10</span> Learning checkpoint</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Lesson 1 — From Conventional Programming to Machine Learning</h1>
+<p class="subtitle lead">When the Computational Relationship Is Unknown</p>
+</div>
+
+<div>
+  <div class="description">
+    Constructing the need for a parameterized model from familiar programming problems.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="../../../../books/machine-learning-from-first-principles/index.html">Return to the book</a></p>
+<p>The fundamental difficulty in learning machine learning as an experienced software developer is not necessarily mathematical complexity or unfamiliarity with a programming framework. It is a change in the nature of the problem that the programmer is responsible for solving. In conventional rule-based programming, we generally begin with an understanding of how a problem should be solved and then express that understanding through computational instructions. In machine learning, we frequently know what needs to be accomplished but not the computational relationship that would accomplish it. This distinction will serve as the foundation for neural networks, loss functions, optimization algorithms, and PyTorch implementations.</p>
+<section id="what-are-we-actually-doing-when-we-write-a-program" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="what-are-we-actually-doing-when-we-write-a-program"><span class="header-section-number">1</span> What are we actually doing when we write a program?</h2>
+<p>Suppose a company wants a software component that calculates an employee’s weekly salary. An employee receives a fixed hourly wage, and their salary is calculated according to hours worked. Before writing code, we already know the information supplied to our program, the information it must produce, and how the supplied information should be transformed into the desired result. Let <span class="math inline">\(h\)</span> represent hours worked, <span class="math inline">\(r\)</span> represent the hourly wage in dollars per hour, and <span class="math inline">\(s\)</span> represent weekly salary in dollars. Each additional hour contributes <span class="math inline">\(r\)</span> dollars, so the payment policy establishes the relationship</p>
+<p><span class="math display">\[s=h\times r.\]</span></p>
+<p>We did not discover this relationship by experimenting with salaries. It was supplied by the company’s payment policy. Our responsibility is to translate it into executable instructions.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> calculate_salary(hours: <span class="bu">float</span>, hourly_rate: <span class="bu">float</span>) <span class="op">-&gt;</span> <span class="bu">float</span>:</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> hours <span class="op">*</span> hourly_rate</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(calculate_salary(<span class="dv">40</span>, <span class="dv">25</span>))  <span class="co"># 1000</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart LR
+    A["Input: 40 hours, 25 dollars/hour"] --&gt; B["Known rule: hours times rate"] --&gt; C["Output: 1000 dollars"]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>This explains why we generally know where to begin with conventional software: the computational relationship has already been established through business requirements, mathematical laws, reasoning, or an algorithm we have designed. The programming language is the mechanism for communicating that relationship to a computer.</p>
+</section>
+<section id="what-happens-when-the-computational-relationship-is-unknown" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="what-happens-when-the-computational-relationship-is-unknown"><span class="header-section-number">2</span> What happens when the computational relationship is unknown?</h2>
+<p>Suppose a real estate company wants a component that receives the floor area of a house and predicts its selling price. To isolate the fundamental learning problem, we temporarily assume that floor area is the only available input. This is a deliberate simplification, not a claim that actual house prices depend solely on area. An experienced programmer can immediately define an interface:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> predict_house_price(area: <span class="bu">float</span>) <span class="op">-&gt;</span> <span class="bu">float</span>:</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The input represents floor area in square feet; the output represents estimated selling price in dollars. But what should appear inside the function? Unlike the salary calculation, nobody has supplied a precise rule connecting the input and output. Python already provides arithmetic, conditions, loops and mathematical functions. The difficulty is that we do not know which instructions would produce sufficiently accurate predictions. <strong>Machine learning begins by addressing uncertainty about the computational relationship.</strong></p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart LR
+    A["Input: 1500 square feet"] --&gt; B["Unknown computational rule"] --&gt; C["Output: estimated price"]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+</section>
+<section id="what-information-do-we-possess-when-the-relationship-is-unknown" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="what-information-do-we-possess-when-the-relationship-is-unknown"><span class="header-section-number">3</span> What information do we possess when the relationship is unknown?</h2>
+<p>Although the company cannot supply a precise rule, it can provide records of houses that have already been sold. Consider this deliberately constructed illustrative dataset:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>House</th>
+<th style="text-align: right;">Floor area (sq. ft.)</th>
+<th style="text-align: right;">Observed selling price (dollars)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>A</td>
+<td style="text-align: right;">1000</td>
+<td style="text-align: right;">200000</td>
+</tr>
+<tr class="even">
+<td>B</td>
+<td style="text-align: right;">1200</td>
+<td style="text-align: right;">240000</td>
+</tr>
+<tr class="odd">
+<td>C</td>
+<td style="text-align: right;">1500</td>
+<td style="text-align: right;">300000</td>
+</tr>
+<tr class="even">
+<td>D</td>
+<td style="text-align: right;">1800</td>
+<td style="text-align: right;">360000</td>
+</tr>
+<tr class="odd">
+<td>E</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: right;">400000</td>
+</tr>
+</tbody>
+</table>
+<p>Each row describes an observation: the input to the unknown relationship and its corresponding observed outcome. The observations are not themselves a computational rule; they are evidence from which we may try to construct one. If asked to predict a house measuring 1700 square feet, we cannot retrieve a matching value from the table. We need to construct a function that produces meaningful estimates for inputs we have not previously encountered. This is a central objective of supervised machine learning.</p>
+<figure style="max-width:640px;margin:1rem auto" class="figure">
+<svg viewbox="0 0 540 290" role="img" aria-label="Five observed house sales plotted without a fitted line" style="width:100%;height:auto;color:inherit">
+<g stroke="currentColor" opacity=".18"><path d="M65 45H515 M65 90H515 M65 135H515 M65 180H515 M65 225H515"></path></g>
+<path d="M65 20V225H515" fill="none" stroke="currentColor"></path>
+<g fill="currentColor" font-size="12" text-anchor="middle"><text x="65" y="243">0</text><text x="155" y="243">500</text><text x="245" y="243">1000</text><text x="335" y="243">1500</text><text x="425" y="243">2000</text><text x="515" y="243">2500</text><text x="290" y="272">Area (sq. ft.)</text><text transform="translate(15 130) rotate(-90)">Price (thousand dollars)</text></g>
+<g fill="currentColor" font-size="12" text-anchor="end"><text x="58" y="229">0</text><text x="58" y="184">100</text><text x="58" y="139">200</text><text x="58" y="94">300</text><text x="58" y="49">400</text></g>
+<g fill="#2563eb"><circle cx="245" cy="135" r="5"></circle><circle cx="281" cy="117" r="5"></circle><circle cx="335" cy="90" r="5"></circle><circle cx="389" cy="63" r="5"></circle><circle cx="425" cy="45" r="5"></circle></g>
+<g fill="currentColor" font-size="12"><text x="235" y="125">A</text><text x="271" y="107">B</text><text x="325" y="80">C</text><text x="379" y="53">D</text><text x="415" y="35">E</text></g></svg>
+<figcaption>Each blue point represents one observed house sale. No predictive function has been chosen yet.</figcaption>
+</figure>
+</section>
+<section id="why-do-we-need-to-make-a-mathematical-assumption" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="why-do-we-need-to-make-a-mathematical-assumption"><span class="header-section-number">4</span> Why do we need to make a mathematical assumption?</h2>
+<p>As area increases, observed price also increases. Between houses A and B, the area increases by <span class="math inline">\(1200-1000=200\)</span> square feet, while price increases by <span class="math inline">\(240000-200000=40000\)</span> dollars. The first subtraction extracts the change in the input property; the second extracts the corresponding change in the observed output. We now ask how much additional selling price is associated with one additional square foot. Division expresses the observed price change relative to one unit of area change:</p>
+<p><span class="math display">\[\frac{40000\text{ dollars}}{200\text{ sq. ft.}}=200\text{ dollars/sq. ft.}.\]</span></p>
+<p>Other pairs in our illustrative dataset give the same rate. Moreover, the observed price-to-area ratios are also 200 dollars per square foot, suggesting that a zero-intercept model is a plausible choice. We may therefore assume direct proportionality: every additional square foot contributes the same amount to predicted price, and the predicted price at zero area is zero. This latter property is a model assumption, not a fact about real houses.</p>
+<p><span class="math display">\[\hat{y}=wx\]</span></p>
+<p>Here <span class="math inline">\(x\)</span> represents area, <span class="math inline">\(w\)</span> represents the assumed constant contribution in dollars per square foot, and <span class="math inline">\(\hat{y}\)</span> represents the predicted selling price. The hat distinguishes a prediction from an observed selling price <span class="math inline">\(y\)</span>. The units explain why multiplication makes sense:</p>
+<p><span class="math display">\[\underbrace{\frac{\text{dollars}}{\text{sq. ft.}}}_{w}\times\underbrace{\text{sq. ft.}}_{x}=\underbrace{\text{dollars}}_{\hat{y}}.\]</span></p>
+<p>Multiplication follows from the assumed meaning of the relationship rather than being an arbitrary operation chosen because it is common in machine learning. The observations do not prove this relationship for every house; other functions could fit these observations but behave differently elsewhere.</p>
+</section>
+<section id="separating-computational-structure-from-the-unknown-quantity" class="level2" data-number="5">
+<h2 data-number="5" class="anchored" data-anchor-id="separating-computational-structure-from-the-unknown-quantity"><span class="header-section-number">5</span> Separating computational structure from the unknown quantity</h2>
+<p>We can now implement the following computational structure:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> predict_house_price(area: <span class="bu">float</span>, price_per_sqft: <span class="bu">float</span>) <span class="op">-&gt;</span> <span class="bu">float</span>:</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> area <span class="op">*</span> price_per_sqft</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>We have transformed a problem involving an unknown computational relationship into a problem involving a known computational structure containing an unknown numerical quantity. Multiplication is our design decision. The numerical value of the price contribution is to be estimated from observations.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Quantity</th>
+<th>Meaning</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><span class="math inline">\(x\)</span></td>
+<td>Floor area</td>
+<td>Supplied as input</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(y\)</span></td>
+<td>Observed selling price</td>
+<td>Available for historical examples</td>
+</tr>
+<tr class="odd">
+<td><span class="math inline">\(\hat{y}\)</span></td>
+<td>Predicted selling price</td>
+<td>Computed</td>
+</tr>
+<tr class="even">
+<td><span class="math inline">\(w\)</span></td>
+<td>Assumed price contribution per square foot</td>
+<td>To be estimated</td>
+</tr>
+<tr class="odd">
+<td>Multiplication</td>
+<td>Assumed computational structure</td>
+<td>Designed by us</td>
+</tr>
+</tbody>
+</table>
+<p>The quantity <span class="math inline">\(w\)</span> is called a <strong>model parameter</strong> because changing its value changes the behavior of our computational model without requiring us to rewrite its instructions.</p>
+</section>
+<section id="understanding-a-parameterized-family-of-functions" class="level2" data-number="6">
+<h2 data-number="6" class="anchored" data-anchor-id="understanding-a-parameterized-family-of-functions"><span class="header-section-number">6</span> Understanding a parameterized family of functions</h2>
+<p>Consider three possible functions from our assumed relationship:</p>
+<p><span class="math display">\[\begin{aligned}f_{100}(x)&amp;=100x\\f_{200}(x)&amp;=200x\\f_{300}(x)&amp;=300x\end{aligned}\]</span></p>
+<p>These functions perform the same type of computation but produce different outputs. For a 1500-square-foot house:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Parameter <span class="math inline">\(w\)</span> (dollars/sq. ft.)</th>
+<th style="text-align: right;">Predicted price (dollars)</th>
+<th style="text-align: right;">Observed price (dollars)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">150000</td>
+<td style="text-align: right;">300000</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">200</td>
+<td style="text-align: right;">300000</td>
+<td style="text-align: right;">300000</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">300</td>
+<td style="text-align: right;">450000</td>
+<td style="text-align: right;">300000</td>
+</tr>
+</tbody>
+</table>
+<p>Rather than define every possible function independently, we describe the family using <span class="math inline">\(f_w(x)=wx\)</span>. Selecting a particular value of <span class="math inline">\(w\)</span> selects a particular function from this <strong>parameterized family of functions</strong>.</p>
+<section id="interactive-experiment-changing-a-model-parameter" class="level3" data-number="6.1">
+<h3 data-number="6.1" class="anchored" data-anchor-id="interactive-experiment-changing-a-model-parameter"><span class="header-section-number">6.1</span> Interactive experiment: changing a model parameter</h3>
+<p>Blue points are fixed observations. The orange line represents the selected function; the orange point represents its prediction for the selected input. Change the two quantities independently.</p>
+<div id="ml-lesson1-experiment" style="max-width:660px;margin:1rem auto;padding:1rem;border:1px solid #a5a5a5;border-radius:.5rem">
+<svg viewbox="0 0 540 315" role="img" aria-label="Observed house sales and the current prediction function" style="width:100%;height:auto;color:inherit">
+<g stroke="currentColor" opacity=".16"><path d="M65 40H515 M65 90H515 M65 140H515 M65 190H515 M65 240H515"></path></g>
+<path d="M65 15V240H515" fill="none" stroke="currentColor"></path>
+<g fill="currentColor" font-size="12" text-anchor="middle"><text x="65" y="258">0</text><text x="155" y="258">500</text><text x="245" y="258">1000</text><text x="335" y="258">1500</text><text x="425" y="258">2000</text><text x="515" y="258">2500</text><text x="290" y="286">Area (sq. ft.)</text><text transform="translate(15 130) rotate(-90)">Price (thousand dollars)</text></g>
+<g fill="currentColor" font-size="12" text-anchor="end"><text x="57" y="244">0</text><text x="57" y="194">200</text><text x="57" y="144">400</text><text x="57" y="94">600</text><text x="57" y="44">800</text></g>
+<path id="ml1-line" d="M65 240L515 146.25" fill="none" stroke="#d97706" stroke-width="2.5"></path>
+<path id="ml1-guide" d="M335 240V183.75H65" stroke="#d97706" stroke-dasharray="4 4" fill="none"></path>
+<g fill="#2563eb"><circle cx="245" cy="190" r="5"></circle><circle cx="281" cy="180" r="5"></circle><circle cx="335" cy="165" r="5"></circle><circle cx="389" cy="150" r="5"></circle><circle cx="425" cy="140" r="5"></circle></g>
+<circle id="ml1-point" cx="335" cy="183.75" r="6" stroke="white" fill="#d97706"></circle></svg>
+<p><label for="ml1-w">Parameter w (dollars/sq. ft.): <output id="ml1-w-text">150</output></label><input style="width:100%" id="ml1-w" type="range" min="50" max="350" step="10" value="150"></p>
+<p><label for="ml1-x">Input area (sq. ft.): <output id="ml1-x-text">1500</output></label><input style="width:100%" id="ml1-x" type="range" min="500" max="2500" step="100" value="1500"></p>
+<p aria-live="polite">Selected prediction: <strong id="ml1-pred">$225,000</strong><br>Mean absolute error on the five observations: <strong id="ml1-error">$75,000</strong><br>Agreement: <strong id="ml1-fit">Underprediction</strong></p>
+<button type="button" id="ml1-reset">Reset experiment</button>
+</div>
+<script>
+(() => {
+  const byId = id => document.getElementById(id);
+  const w = byId('ml1-w'), x = byId('ml1-x');
+  const money = n => '$' + n.toLocaleString('en-US', {maximumFractionDigits: 0});
+  const sx = n => 65 + n * .18, sy = n => 240 - n / 4000;
+  const observations = [[1000,200000],[1200,240000],[1500,300000],[1800,360000],[2000,400000]];
+  function render() {
+    const rate = Number(w.value), area = Number(x.value), prediction = rate * area;
+    byId('ml1-w-text').textContent = rate;
+    byId('ml1-x-text').textContent = area;
+    byId('ml1-line').setAttribute('d', 'M65 240 L515 ' + sy(2500 * rate));
+    byId('ml1-guide').setAttribute('d', 'M' + sx(area) + ' 240 V' + sy(prediction) + ' H65');
+    byId('ml1-point').setAttribute('cx', sx(area));
+    byId('ml1-point').setAttribute('cy', sy(prediction));
+    byId('ml1-pred').textContent = money(prediction);
+    byId('ml1-error').textContent = money(observations.reduce((sum, pair) => sum + Math.abs(rate * pair[0] - pair[1]), 0) / observations.length);
+    byId('ml1-fit').textContent = rate === 200 ? 'Exact fit' : rate < 200 ? 'Underprediction' : 'Overprediction';
+  }
+  w.addEventListener('input', render); x.addEventListener('input', render);
+  byId('ml1-reset').addEventListener('click', () => { w.value = 150; x.value = 1500; render(); });
+  render();
+})();
+</script>
+<p>Changing input <span class="math inline">\(x\)</span> asks the same selected function to predict a different house. Changing parameter <span class="math inline">\(w\)</span> changes the function itself, and therefore changes predictions for every input. This is the distinction between <strong>using a model and modifying a model</strong>. A neural network may have millions of parameters, but changing those parameters still changes the computational function represented by the model.</p>
+</section>
+</section>
+<section id="where-does-learning-enter" class="level2" data-number="7">
+<h2 data-number="7" class="anchored" data-anchor-id="where-does-learning-enter"><span class="header-section-number">7</span> Where does learning enter?</h2>
+<p>Nothing implemented so far actually learns. The function multiplies whichever parameter value we manually supply:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>predict_house_price(<span class="dv">1500</span>, <span class="dv">100</span>)</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>predict_house_price(<span class="dv">1500</span>, <span class="dv">200</span>)</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>predict_house_price(<span class="dv">1500</span>, <span class="dv">300</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>To introduce learning, we need a second computational procedure that examines observations and determines a suitable parameter value. Hence there are two responsibilities: training determines a suitable value of the parameter using historical observations; inference uses the resulting computational function to make predictions for new inputs.</p>
+<div class="cell" data-layout-align="default">
+<div class="cell-output-display">
+<div>
+<p></p><figure class="figure"><p></p>
+<div>
+
+<pre class="mermaid mermaid-js">flowchart TD
+    A["Historical observations: areas and prices"] --&gt; B["Learning procedure: determine a suitable w"] --&gt; C["Learned parameter w"]
+    C --&gt; E["Prediction function: area times w"]
+    D["New house area"] --&gt; E --&gt; F["Predicted price"]
+</pre>
+</div>
+<p></p></figure><p></p>
+</div>
+</div>
+</div>
+<p>Both responsibilities must eventually be implemented through conventional computational instructions. Machine learning does not eliminate conventional programming; it changes what we use conventional programming to accomplish.</p>
+</section>
+<section id="the-change-in-thinking-required-from-a-programmer" class="level2" data-number="8">
+<h2 data-number="8" class="anchored" data-anchor-id="the-change-in-thinking-required-from-a-programmer"><span class="header-section-number">8</span> The change in thinking required from a programmer</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Aspect</th>
+<th>Conventional rule-based programming</th>
+<th>Machine learning</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Starting point</td>
+<td>Known computational rule</td>
+<td>Incompletely known relationship</td>
+</tr>
+<tr class="even">
+<td>Programmer’s responsibility</td>
+<td>Implement the rule</td>
+<td>Design a model family and learning procedure</td>
+</tr>
+<tr class="odd">
+<td>Observations</td>
+<td>Supply inputs and verify behavior</td>
+<td>Provide evidence for learning and evaluation</td>
+</tr>
+<tr class="even">
+<td>Unknown quantities</td>
+<td>Typically supplied or calculated at execution</td>
+<td>Model parameters must be estimated</td>
+</tr>
+<tr class="odd">
+<td>Desired result</td>
+<td>Execution of specified behavior</td>
+<td>A learned function that performs the intended task</td>
+</tr>
+</tbody>
+</table>
+<p>This comparison is not an absolute separation: conventional algorithms can estimate unknown quantities, and ML systems contain much ordinary rule-based code. The conceptual transition is that we should not begin by asking which PyTorch layer to use. We should begin by asking <strong>what computational relationship we are trying to represent, what we already know about it, and what must be determined from observations.</strong> Only then does the choice of mathematical operations and software components become a meaningful engineering activity.</p>
+</section>
+<section id="active-learning-exercise" class="level2" data-number="9">
+<h2 data-number="9" class="anchored" data-anchor-id="active-learning-exercise"><span class="header-section-number">9</span> Active learning exercise</h2>
+<p>A manufacturing company wants to predict electricity consumed by a machine based on the hours it operates. It supplies these historical observations:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Operating hours</th>
+<th style="text-align: right;">Electricity consumed (kWh)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">10</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">15</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">20</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">25</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">30</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">35</td>
+</tr>
+</tbody>
+</table>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> predict_consumption(hours: <span class="bu">float</span>) <span class="op">-&gt;</span> <span class="bu">float</span>:</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    ...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Before implementing the function, reason through the following:</p>
+<ol type="1">
+<li>What real-world object is being studied, and which properties are relevant?</li>
+<li>What information is supplied as input, and what must the function produce?</li>
+<li>What relationship do the observations exhibit?</li>
+<li>Can the structure <span class="math inline">\(f_w(x)=wx\)</span> represent all the observations for any <span class="math inline">\(w\)</span>? Explain why.</li>
+<li>If that structure is insufficient, what additional quantity or operation would you introduce, and what would it represent physically?</li>
+<li>Which parts of the computation are designed by you, and which numerical quantities are determined from observations?</li>
+<li>How would you translate the proposed relationship into ordinary Python?</li>
+</ol>
+<p>Do not use PyTorch, NumPy, optimization algorithms or neural network terminology for this exercise. The purpose is to arrive at a computational design independently, not merely to obtain an equation.</p>
+</section>
+<section id="learning-checkpoint" class="level2" data-number="10">
+<h2 data-number="10" class="anchored" data-anchor-id="learning-checkpoint"><span class="header-section-number">10</span> Learning checkpoint</h2>
+<p>We have introduced known and unknown computational relationships, observed input-output examples, assumptions, model parameters, parameterized functions, training and inference. The current checkpoint is independent formulation of the electricity consumption model. The next lesson will examine what makes one parameter value preferable to another. PyTorch has deliberately not been introduced yet: before understanding how a framework adjusts parameters, we must understand why those parameters exist and what adjusting them is intended to accomplish.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/hafizarslanamjad\.github\.io\/mathematical-understanding\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Articles and books by Hafiz Arslan Amjad</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    </div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item">
+    <a class="nav-link" href="https://github.com/hafizarslanamjad/mathematical-understanding">
+<p>Source</p>
+</a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
