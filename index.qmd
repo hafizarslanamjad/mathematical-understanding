@@ -39,3 +39,9 @@ An examination of how mathematics rewrites existing quantities and constructs ne
 A book in progress about discovering the mathematical structures hidden inside ordinary computational problems and learning to translate deliberately between problem meaning, equations, and executable programs.
 
 The book is being written and published one comprehensive mini-section at a time so that its reasoning can be studied, tested, corrected, and refined throughout its development.
+
+### [Machine Learning from First Principles](books/machine-learning-from-first-principles/index.qmd)
+
+**From Computational Reasoning to PyTorch**
+
+A companion book in progress about constructing model families from problem meaning and observations, distinguishing model structure from learned parameters, and progressively translating mathematical reasoning into ordinary Python and PyTorch.
